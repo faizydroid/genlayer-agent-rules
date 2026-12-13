@@ -1,0 +1,5 @@
+genlayer-py==0.19.2
+genlayer-test==0.30.2
+genvm-linter==0.12.0rc1
+eth-account==0.14.0
+pytest==9.2.0

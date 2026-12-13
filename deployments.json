@@ -1,0 +1,12 @@
+[
+  {
+    "network": "testnet-clarke",
+    "chain_id": 4221,
+    "contract": "agent_rules.py",
+    "address": "0x3c5FAfC25e9fB4BB3739502e5D47F84601526074",
+    "tx_id": "0xbdc9bf629255e1bbb38619d7bd58d815f68c8dc27c214a88e1623ee1a3c06bd1",
+    "deployer": "0x5b010BCa104A9fA601b4DEB209d5Ae4ab6d3eCaf",
+    "code_sha256": "87eb913071f8dcb42e0903b81bc9ff80ad5c55169fb81abd9c2a754744281d6d",
+    "decided_at": "2026-12-13T16:27:37+00:00"
+  }
+]
