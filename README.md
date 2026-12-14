@@ -12,6 +12,8 @@ Points programs, quests, faucets and testnets state these rules on their own pag
 
 It is live on GenLayer testnet Clarke at `0x3c5FAfC25e9fB4BB3739502e5D47F84601526074`.
 
+**Look up a page:** [faizydroid.github.io/genlayer-agent-rules](https://faizydroid.github.io/genlayer-agent-rules/) reads the contract straight from Clarke in your browser. It has no backend and no wallet connection.
+
 ## How a check works
 
 `check(url)` is a write transaction. Inside it:
@@ -74,6 +76,20 @@ python -m venv .venv
 The first test run downloads the GenVM bundle, about 310 MB, to `~/.cache/gltest-direct`. On Windows, set `PYTHONIOENCODING=utf-8` before running `genvm-lint`, or it crashes while printing ✓.
 
 The tests cover answer mapping, quote checking, URL rules, errors and history. They also run the validator: it agrees on the same answers, and disagrees on a different answer or on a quote that isn't in its copy of the page. `tests/conftest.py` works around two genlayer-test 0.30.2 problems. Its loader deletes a temp file that is still open, which fails on Windows. Its LLM mock returns a dict where the v0.4 SDK expects text.
+
+## Lookup page
+
+`docs/` is the static page published with GitHub Pages:
+
+- **`genlayer-calldata.js`:** a dependency-free port of genlayer-py's calldata encoding and its `gen_call` request.
+- **`rules.js`:** the contract's URL normalisation, so lookups use the same key the contract stored.
+- **`app.js`:** the page itself. Quotes come from third-party pages, so the page inserts them as text, never as HTML.
+- **Content-Security-Policy:** the page may connect only to the Clarke RPC.
+
+```sh
+node --test tests/js/calldata.test.mjs tests/js/rules.test.mjs   # checked against vectors from genlayer-py
+python -m http.server 8000 --directory docs                       # then open http://localhost:8000
+```
 
 ## Calling check() on Clarke
 

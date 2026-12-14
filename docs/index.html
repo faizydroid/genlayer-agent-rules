@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://rpc.clarke.genlayer.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="What a crypto project's own page says about bots, multiple accounts and KYC, checked by GenLayer validators.">
+  <title>AgentRules: a project's rules on bots, multiple accounts and KYC</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>AgentRules</h1>
+    <p class="lede">What a crypto project's own page says about bots, multiple accounts and KYC, as checked by
+      GenLayer validators. Every answer comes with a sentence copied word for word from the page.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="lookup-title">
+      <h2 id="lookup-title">Look up a page</h2>
+      <form id="lookup">
+        <label for="url">Page URL</label>
+        <div class="row">
+          <input id="url" name="url" type="url" required maxlength="300" placeholder="https://example.org/terms"
+                 autocomplete="off" spellcheck="false">
+          <button type="submit">Look up</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div id="result"></div>
+    </section>
+
+    <section aria-labelledby="pages-title">
+      <h2 id="pages-title">Checked pages <span id="stats" class="muted"></span></h2>
+      <ul id="pages" class="pages"></ul>
+      <button id="more" type="button" hidden>Show more</button>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <p>A check is a transaction on the AgentRules contract. The leading validator loads the page as text and asks
+        an LLM the three questions. Each other validator loads the page itself and asks again. They agree only if
+        all three answers match and every quote the leader kept appears in their own copy of the page. A quote
+        that isn't on the page is dropped.</p>
+      <p>A record describes the page at the time of the check, and earlier checks stay in its history. AgentRules
+        reports what a page says. It isn't legal advice.</p>
+      <h3>Request a check</h3>
+      <p>Call <code>check(url)</code> on the contract with a GenLayer testnet wallet. It needs a small fee deposit in
+        test GEN, and unused budget is refunded. The
+        <a href="https://github.com/faizydroid/genlayer-agent-rules#calling-check-on-clarke" rel="noopener noreferrer">README</a>
+        lists the settings that work on testnet Clarke.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Read live from contract <span id="contract">0x3c5FAfC25e9fB4BB3739502e5D47F84601526074</span> on GenLayer
+      testnet Clarke. Source, tests and a script that checks the deployed code:
+      <a href="https://github.com/faizydroid/genlayer-agent-rules" rel="noopener noreferrer">github.com/faizydroid/genlayer-agent-rules</a>.</p>
+  </footer>
+</body>
+</html>
